@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART STORE</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .cart {
+            text-align: right;
+            padding: 15px 30px;
+            font-weight: bold;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .products {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product {
+            background: white;
+            width: 220px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .product-image {
+            font-size: 65px;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>SMART STORE</h1>
+        <p>Welcome to our Online Shopping Website</p>
+    </header>
+
+    <div class="cart">
+        🛒 Cart: <span id="cart-count">0</span>
+    </div>
+
+    <h2>Our Products</h2>
+
+    <div class="products" id="products">
+        <p>Loading products...</p>
+    </div>
+
+    <script>
+        
+        let cartCount = 0;
+
+        // Get products from backend API
+        async function loadProducts() {
+
+            try {
+                const response = await fetch(
+                    "http://localhost:3000/api/products"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to load products");
+                }
+
+                const products = await response.json();
+
+                const productContainer =
+                    document.getElementById("products");
+
+                productContainer.innerHTML = "";
+
+                products.forEach(product => {
+
+                    const card = document.createElement("div");
+
+                    card.className = "product";
+
+                    card.innerHTML = `
+                        <div class="product-image">
+                            ${product.id === 1 ? "📱" :
+                            product.id === 2 ? "💻" : "🎧"}
+                        </div>
+
+                        <h3>${product.name}</h3>
+
+                        <p class="price">
+                            ₹${product.price.toLocaleString("en-IN")}
+                        </p>
+
+                        <button onclick="addToCart()">
+                            Add to Cart
+                        </button>
+                    `;
+
+                    productContainer.appendChild(card);
+                });
+
+            } catch (error) {
+                document.getElementById("products").innerText =
+                    "Unable to load products. Please check the backend server.";
+                console.error(error);
+            }
+        }
+
+        // Add product to cart
+        function addToCart() {
+
+            cartCount++;
+
+            document.getElementById("cart-count").innerText =
+                cartCount;
+        }
+
+        // Load products when page opens
+        loadProducts();
+
+    </script>
+
+</body>
+</html>
