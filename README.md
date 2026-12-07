@@ -161,10 +161,10 @@ Open `frontend/index.html` in your browser to view the frontend.
 | Day 2 | Frontend development | ✅ Completed |
 | Day 3 | Backend development using Node.js and Express | ✅ Completed |
 | Day 4 | Frontend and backend integration | ✅ Completed |
-| Day 5 | PostgreSQL database integration | 🔄 Testing |
-| Day 6 | CRUD API development | ⏳ Planned |
-| Day 7 | Dockerize the application | ⏳ Planned |
-| Day 8 | Docker Compose | ⏳ Planned |
+| Day 5 | PostgreSQL database integration | ✅ Completed |
+| Day 6 | CRUD API development | ✅ Completed |
+| Day 7 | Dockerize the application | ✅ Completed |
+| Day 8 | Docker Compose | ✅ Completed |
 | Day 9 | GitHub Actions CI/CD | ⏳ Planned |
 | Day 10 | Trivy security scanning | ⏳ Planned |
 | Future | Terraform and AWS deployment | ⏳ Planned |
